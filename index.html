@@ -112,10 +112,10 @@
         .section-title { font-size: 2rem; color: var(--text-title); font-weight: 800; }
 
         /* Hiệu ứng nổi chung cho toàn bộ các ô thông tin & số liệu */
-        .visual-card, .stat-card, .smart-card, .schedule-card, .donation-card, .legal-card {
+        .visual-card, .stat-card, .goal-card, .schedule-card, .donation-card, .legal-card {
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
         }
-        .visual-card:hover, .stat-card:hover, .smart-card:hover, .schedule-card:hover, .donation-card:hover, .legal-card:hover {
+        .visual-card:hover, .stat-card:hover, .goal-card:hover, .schedule-card:hover, .donation-card:hover, .legal-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-hover);
         }
@@ -174,13 +174,43 @@
             color: var(--primary-light);
         }
 
-        /* Section 3: SMART Goals */
-        .smart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
-        .smart-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 25px; box-shadow: var(--shadow-sm); }
-        .smart-card:hover { border-color: var(--primary-light); }
-        .smart-icon { width: 45px; height: 45px; background: #eef7f2; color: var(--primary-main); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 15px; transition: background-color 0.3s, color 0.3s; }
-        .smart-card:hover .smart-icon { background: var(--primary-main); color: #ffffff; }
-        .smart-title { font-size: 1.15rem; font-weight: 700; color: var(--text-title); margin-bottom: 10px; }
+        /* Section 3: Mục Tiêu Chiến Dịch */
+        .goal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--primary-main);
+            border-radius: var(--radius-lg);
+            padding: 36px 40px;
+            max-width: 960px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        .goal-card:hover { border-color: var(--primary-light); }
+        .goal-icon {
+            width: 50px;
+            height: 50px;
+            background: #eef7f2;
+            color: var(--primary-main);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .goal-card:hover .goal-icon { background: var(--primary-main); color: #ffffff; }
+        .goal-text {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--text-body);
+            text-align: justify;
+        }
+        @media (max-width: 600px) {
+            .goal-card { padding: 24px 20px; }
+            .goal-text { text-align: left; font-size: 0.98rem; }
+        }
 
         /* Section 3.5: Chuyến Thực Địa - Lịch Trình Dự Kiến (5 ô nằm ngang) */
         .schedule-bg { background: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
@@ -259,8 +289,28 @@
         .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
         @media (max-width: 850px) { .bottom-grid { grid-template-columns: 1fr; } }
         .donation-card { background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); border: 2px dashed var(--primary-main); border-radius: var(--radius-lg); padding: 30px; text-align: center; box-shadow: var(--shadow-sm); }
-        .qr-box { width: 200px; height: 200px; background: #ffffff; border: 2px solid var(--border-color); border-radius: var(--radius-md); margin: 20px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .qr-box i { font-size: 4rem; color: var(--primary-main); margin-bottom: 8px; }
+        .qr-box {
+            width: 240px;
+            height: 240px;
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin: 20px auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .qr-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .qr-box .img-fallback i { font-size: 4rem; color: var(--primary-main); margin-bottom: 8px; }
 
         .legal-card { background: #ffffff; border: 1px solid #fde68a; border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); }
         .btn-view-legal { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-main); color: #fff; border: none; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 15px; text-decoration: none; }
@@ -308,11 +358,42 @@
         .doc-sign-grid { display: flex; justify-content: space-between; margin-top: 28px; text-align: center; }
         .doc-sign-col { width: 45%; text-align: center; }
 
-        footer { background: var(--primary-dark); color: #94a3b8; text-align: center; padding: 25px 20px; font-size: 0.9rem; }
+        /* Footer & Contact Info */
+        footer { background: var(--primary-dark); color: #cbd5e1; text-align: center; padding: 36px 20px 26px; font-size: 0.92rem; }
+        .footer-contact {
+            max-width: 700px;
+            margin: 0 auto 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .footer-company {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+        }
+        .footer-contact-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+        }
+        .footer-contact-items a {
+            color: #b3f5e5;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+        }
+        .footer-contact-items a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-copy { color: #94a3b8; font-size: 0.86rem; }
     </style>
 </head>
 <body>
-
     <!-- TRANG MỞ ĐẦU: CHỈ CÓ TÊN CHIẾN DỊCH & SLOGAN -->
     <section class="intro-screen" id="introScreen" onclick="enterMainSite()">
         <div class="intro-inner">
@@ -419,11 +500,9 @@
                 <span class="section-tag">Thống Kê Dữ Liệu Khoa Học</span>
                 <h2 class="section-title">Sinh Thái Rùa Biển & Thành Tựu VQG Côn Đảo</h2>
             </div>
-
             <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--text-body);">
                 Rùa biển phải mất khoảng <strong>30 năm</strong> để đạt độ tuổi trưởng thành sinh sản với tỷ lệ sống sót tự nhiên cực thấp (chỉ <strong>1–2 cá thể/1.000 rùa con</strong>). VQG Côn Đảo tự hào là bãi đẻ trọng yếu bảo tồn khoảng <strong>90% quần thể rùa biển sinh sản</strong> tại Việt Nam.
             </p>
-
             <div class="stats-grid">
                 <!-- Ô 1: Báo Tuổi Trẻ -->
                 <a class="stat-card" href="https://tuoitre.vn/con-dao-tha-hon-3-trieu-rua-con-ve-bien-phuc-hoi-san-ho-dat-ti-le-song-tren-95-100261127183318132.htm" target="_blank" rel="noopener noreferrer">
@@ -432,7 +511,6 @@
                     <div class="stat-label">Rùa con được cứu hộ & thả về biển (1993–2026)</div>
                     <span class="stat-source">Xem bài báo nguồn →</span>
                 </a>
-
                 <!-- Ô 2: Báo Tuổi Trẻ -->
                 <a class="stat-card" href="https://tuoitre.vn/con-dao-tha-hon-3-trieu-rua-con-ve-bien-phuc-hoi-san-ho-dat-ti-le-song-tren-95-100261127183318132.htm" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-arrow-up-right-from-square stat-link-icon"></i>
@@ -440,7 +518,6 @@
                     <div class="stat-label">Tổ trứng được bảo vệ an toàn tại 6 hồ ấp</div>
                     <span class="stat-source">Xem bài báo nguồn →</span>
                 </a>
-
                 <!-- Ô 3: Báo SGGP -->
                 <a class="stat-card" href="https://www.sggp.org.vn/san-pham-du-lich-doc-dao-o-con-dao-post863716.html" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-arrow-up-right-from-square stat-link-icon"></i>
@@ -448,7 +525,6 @@
                     <div class="stat-label">Tỷ lệ ấp nở thành công (Cao nhất Việt Nam)</div>
                     <span class="stat-source">Xem bài báo nguồn →</span>
                 </a>
-
                 <!-- Ô 4: Báo Tuổi Trẻ -->
                 <a class="stat-card" href="https://tuoitre.vn/con-dao-tha-hon-3-trieu-rua-con-ve-bien-phuc-hoi-san-ho-dat-ti-le-song-tren-95-100261127183318132.htm" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-arrow-up-right-from-square stat-link-icon"></i>
@@ -460,37 +536,17 @@
         </div>
     </div>
 
-    <!-- SECTION 3: MỤC TIÊU CHIẾN DỊCH (SMART) -->
+    <!-- SECTION 3: MỤC TIÊU CHIẾN DỊCH -->
     <div class="section-container">
         <div class="section-header">
-            <span class="section-tag">Khung Mục Tiêu Đo Lường</span>
-            <h2 class="section-title">Mục Tiêu Chiến Dịch (SMART)</h2>
+            <span class="section-tag">Định Hướng & Sứ Mệnh</span>
+            <h2 class="section-title">Mục Tiêu Chiến Dịch</h2>
         </div>
-
-        <div class="smart-grid">
-            <div class="smart-card">
-                <div class="smart-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                <h3 class="smart-title">1. Nhận Thức & Truyền Thông</h3>
-                <p>Đạt <strong>1.000.000+ lượt tiếp cận</strong> công chúng và <strong>25+ bài báo đưa tin</strong> đảm bảo 80% truyền tải chính xác thông điệp bảo tồn.</p>
-            </div>
-
-            <div class="smart-card">
-                <div class="smart-icon"><i class="fa-solid fa-handshake"></i></div>
-                <h3 class="smart-title">2. Đối Tác & Bảo Chứng</h3>
-                <p>Ký kết Thỏa thuận hợp tác (MOU) chính thức với VQG Côn Đảo tại Lễ công bố và mở rộng sự đồng hành của <strong>≥ 2 đối tác tổ chức</strong>.</p>
-            </div>
-
-            <div class="smart-card">
-                <div class="smart-icon"><i class="fa-solid fa-person-walking-arrow-loop-left"></i></div>
-                <h3 class="smart-title">3. Hành Vi & Tương Tác</h3>
-                <p>Ghi nhận <strong>≥ 3.000 lượt quét mã QR</strong> truy cập thông tin chiến dịch và <strong>≥ 500 người ký cam kết</strong> du lịch xanh bảo vệ rùa biển.</p>
-            </div>
-
-            <div class="smart-card">
-                <div class="smart-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                <h3 class="smart-title">4. Đóng Góp & Minh Bạch</h3>
-                <p>Công khai khoản đóng góp <strong>200.000.000 VNĐ</strong> cho Quỹ bảo tồn VQG Côn Đảo và thu hút <strong>400+ khách hàng quan tâm</strong> tour sinh thái.</p>
-            </div>
+        <div class="goal-card">
+            <div class="goal-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <p class="goal-text">
+                Với thông điệp <strong>"Theo dấu chân ta đi, giữ dấu chân rùa về"</strong>, Chiến dịch Bảo tồn Rùa biển do Thập Tứ Du Lãm đồng hành cùng Vườn Quốc gia Côn Đảo triển khai hướng đến mục tiêu lan tỏa nhận thức về du lịch có trách nhiệm gắn liền với bảo vệ hệ sinh thái biển. Chiến dịch tập trung xây dựng mạng lưới hợp tác bền vững giữa doanh nghiệp, các tổ chức bảo tồn và cộng đồng trên nguyên tắc minh bạch, tuân thủ nghiêm ngặt các quy định bảo tồn của Vườn Quốc gia. Thông qua việc khuyến khích du khách thực hiện những hành động thiết thực—từ ký cam kết du lịch có trách nhiệm, tham gia hoạt động tình nguyện đến đóng góp tự nguyện qua mã QR—chiến dịch tạo nguồn lực trực tiếp hỗ trợ bảo vệ bãi đẻ, cứu hộ, chăm sóc rùa biển và nâng cao nhận thức cộng đồng. Mọi kết quả và nguồn đóng góp đều được cập nhật công khai, minh bạch nhằm đảm bảo mỗi chuyến đi của bạn đều góp phần giúp những chú rùa con trở về với đại dương.
+            </p>
         </div>
     </div>
 
@@ -501,7 +557,6 @@
                 <span class="section-tag">Chuyến Thực Địa · Lịch Trình Dự Kiến</span>
                 <h2 class="section-title">Năm Ngày Của Đoàn Tại Côn Đảo</h2>
             </div>
-
             <div class="schedule-grid">
                 <!-- Ô 1: Ngày 1 -->
                 <div class="schedule-card">
@@ -513,7 +568,6 @@
                         <li>Di chuyển ra đảo nhỏ, làm quen bãi và hồ ấp</li>
                     </ul>
                 </div>
-
                 <!-- Ô 2: Ngày 2 (Nhóm Ngày 2–4) -->
                 <div class="schedule-card">
                     <span class="schedule-day-badge mission"><i class="fa-solid fa-leaf"></i> Ngày 2</span>
@@ -522,37 +576,31 @@
                         <li>Vệ sinh, san lấp bãi; khảo sát, thu gom rác</li>
                     </ul>
                 </div>
-
                 <!-- Ô 3: Ngày 3 (Nhóm Ngày 2–4) -->
                 <div class="schedule-card">
                     <span class="schedule-day-badge mission"><i class="fa-solid fa-leaf"></i> Ngày 3</span>
                     <h3 class="schedule-title">Thực Hiện Nhiệm Vụ</h3>
                     <ul class="schedule-list">
-                        <!-- Bạn có thể cập nhật thêm hoạt động riêng cho Ngày 3 tại đây -->
                         <li>Vệ sinh, san lấp bãi; khảo sát, thu gom rác</li>
                         <li>Phối hợp kiểm lâm trực bãi & theo dõi hồ ấp trứng</li>
                     </ul>
                 </div>
-
                 <!-- Ô 4: Ngày 4 (Nhóm Ngày 2–4) -->
                 <div class="schedule-card">
                     <span class="schedule-day-badge mission"><i class="fa-solid fa-leaf"></i> Ngày 4</span>
                     <h3 class="schedule-title">Thực Hiện Nhiệm Vụ</h3>
                     <ul class="schedule-list">
-                        <!-- Bạn có thể cập nhật thêm hoạt động riêng cho Ngày 4 tại đây -->
                         <li>Vệ sinh, san lấp bãi; khảo sát, thu gom rác</li>
                         <li>Hỗ trợ cứu hộ, ghi nhận tư liệu truyền thông thực địa</li>
                     </ul>
                 </div>
-
                 <!-- Ô 5: Ngày 5 -->
                 <div class="schedule-card">
                     <span class="schedule-day-badge return"><i class="fa-solid fa-flag-checkered"></i> Ngày 5</span>
                     <h3 class="schedule-title">Trở Về Đảo Lớn</h3>
                     <ul class="schedule-list">
-                        <!-- Chỉnh lại dòng dưới nếu nội dung gốc của bạn sau chữ "Tổn..." có thêm ý -->
                         <li>Tổng kết chuyến thực địa, chia sẻ kết quả và trở về đảo lớn</li>
-						<li>Nhận giấy chứng nhận hoàn thành</li>
+                        <li>Nhận giấy chứng nhận hoàn thành</li>
                     </ul>
                 </div>
             </div>
@@ -569,8 +617,11 @@
                 <p style="font-size: 0.95rem;">Nguồn kinh phí tiếp nhận được chuyển trực tiếp tới tài khoản chính thức của VQG Côn Đảo phục vụ công tác cứu hộ rùa biển.</p>
                 
                 <div class="qr-box">
-                    <i class="fa-solid fa-qrcode"></i>
-                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-main);">MÃ QR QUYÊN GÓP</span>
+                    <img src="https://lh3.googleusercontent.com/d/1IK14fMsrMd4w4H5KnmNesYbilY3YqA7w" alt="Mã QR Quyên Góp Quỹ Bảo Tồn Rùa Biển" onerror="handleImgError(this)">
+                    <div class="img-fallback">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-main);">MÃ QR QUYÊN GÓP</span>
+                    </div>
                 </div>
                 
                 <p style="font-size: 0.85rem; color: #64748b; font-style: italic;">*Đóng góp tự nguyện minh bạch 100%.</p>
@@ -604,7 +655,6 @@
                     <button class="btn-close-modal" onclick="closeModal()" title="Đóng">&times;</button>
                 </div>
             </div>
-
             <!-- Khung nội dung dùng để xuất trực tiếp ra file PDF -->
             <div class="doc-body" id="legalDocumentPdf">
                 <p class="doc-center" style="font-weight: 700; text-transform: uppercase; margin-bottom: 2px;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
@@ -616,9 +666,7 @@
                 <p><em>Căn cứ Luật doanh nghiệp 2014 số 68/2014/QH13 và các văn bản hướng dẫn thi hành;</em></p>
                 <p><em>Căn cứ các văn bản luật liên quan khác;</em></p>
                 <p><em>Căn cứ vào khả năng và nhu cầu của các bên.</em></p>
-
                 <p style="margin-top: 12px;">Hôm nay, ngày 08 tháng 12 năm 2026, tại trụ sở Công ty Thập Tứ Du Lãm, Chúng tôi gồm:</p>
-
                 <p style="margin-top: 10px;"><strong>BÊN A: BÊN ỦY QUYỀN</strong></p>
                 <p>Ban Quản lý Vườn Quốc gia Côn Đảo</p>
                 <p>Địa chỉ: Đường Ma Thiên Lãnh, Khu 3, Đặc khu Côn Đảo, TP. Hồ Chí Minh</p>
@@ -628,15 +676,11 @@
                 <p>Sinh ngày: 14/11/2007</p>
                 <p>Nơi đăng ký hộ khẩu thường trú: Phường Sài Gòn, TP. Hồ Chí Minh</p>
                 <p>Chức danh/Chức vụ: Giám đốc Công Ty Cổ phần Thập Tứ Du Lãm</p>
-
                 <p style="margin-top: 10px;">Bằng Giấy ủy quyền này, Bên A ủy quyền cho Bên B thực hiện các công việc sau:</p>
-
                 <p style="margin-top: 10px;"><strong>Điều 1. Công việc ủy quyền</strong></p>
                 <p>Bằng văn bản này, Ban Quản lý Vườn Quốc gia Côn Đảo chính thức ủy quyền cho Công ty Cổ phần Thập Tứ Du Lãm trực tiếp thay mặt đơn vị thực hiện công tác chuẩn bị, điều phối và tổ chức <strong>Chiến dịch Bảo tồn Rùa biển tại Vườn Quốc gia Côn Đảo</strong> (dự kiến diễn ra vào ngày 01 tháng 03 năm 2027). Trong phạm vi ủy quyền, Công ty Thập Tứ Du Lãm có trách nhiệm phối hợp chặt chẽ với Ban Quản lý, đảm bảo sự kiện diễn ra đúng tiến độ, trang trọng và tuân thủ nghiêm ngặt các quy định về bảo vệ môi trường, bảo tồn thiên nhiên tại khu vực Vườn Quốc gia.</p>
-
                 <p style="margin-top: 10px;"><strong>Điều 2. Thời hạn ủy quyền</strong></p>
                 <p>Giấy ủy quyền này có thời hạn kể từ ngày ký cho tới khi Bên B thực hiện xong công việc nêu tại Điều 1 kể trên. Hoặc thời gian kết thúc thời hạn ủy quyền vào ngày 31 tháng 10 năm 2027.</p>
-
                 <p style="margin-top: 10px;"><strong>Điều 3. Điều khoản cuối cùng</strong></p>
                 <p>Giấy ủy quyền này gồm 01 (một) trang và được lập thành 02 (hai) bản có giá trị pháp lý như nhau, mỗi bên giữ 01 (một) bản và lưu tại Công ty Cổ phần Thập Tứ Du Lãm số lượng 01 (một) bản.</p>
                 <p>Giấy ủy quyền này có hiệu lực kể từ ngày ký.</p>
@@ -660,7 +704,18 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026–2027 Chiến Dịch Bảo Tồn Rùa Biển Côn Đảo | Thập Tứ Du Lãm × Ban Quản lý VQG Côn Đảo</p>
+        <div class="footer-contact">
+            <div class="footer-company">Công ty Thập Tứ Du Lãm</div>
+            <div class="footer-contact-items">
+                <a href="tel:+84775155285">
+                    <i class="fa-solid fa-phone"></i> Tel. (84) 775155285
+                </a>
+                <a href="mailto:thaptudulam@gmail.com">
+                    <i class="fa-solid fa-envelope"></i> Email: thaptudulam@gmail.com
+                </a>
+            </div>
+        </div>
+        <p class="footer-copy">© 2026–2027 Chiến Dịch Bảo Tồn Rùa Biển Côn Đảo | Thập Tứ Du Lãm × Ban Quản lý VQG Côn Đảo</p>
     </footer>
 
     <!-- JavaScript Handlers -->
@@ -674,7 +729,6 @@
                 window.scrollTo(0, 0);
             }
         }
-
         // Hỗ trợ nhấn Enter hoặc Space để vào trang chính
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -685,31 +739,26 @@
                 }
             }
         });
-
         // Xử lý ẩn ảnh hỏng và bật khung Fallback tự động
         function handleImgError(imgElement) {
             imgElement.style.display = 'none';
             const fallback = imgElement.nextElementSibling;
             if (fallback) fallback.style.display = 'flex';
         }
-
         // Bật Modal xem Giấy Ủy Quyền
         function openModal() {
             document.getElementById('legalModal').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
-
         // Tắt Modal
         function closeModal() {
             document.getElementById('legalModal').classList.remove('active');
             document.body.style.overflow = 'auto';
         }
-
         // Tắt Modal khi nhấn ra ngoài nền đen
         function closeModalOnOverlay(event) {
             if (event.target.id === 'legalModal') closeModal();
         }
-
         // Xuất và tải file PDF Giấy ủy quyền
         function downloadLegalPDF() {
             const element = document.getElementById('legalDocumentPdf');
